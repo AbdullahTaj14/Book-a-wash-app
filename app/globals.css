@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-page: #eef4f3;
+  --color-panel: #ffffff;
+  --color-ink: #10292c;
+  --color-muted: #52696b;
+  --color-line: #cfdcda;
+  --color-water: #0b6470;
+  --color-water-dark: #084b54;
+  --color-sponge: #ffd23f;
+  --color-sponge-dark: #f5c213;
+  --color-danger: #a8321f;
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-bricolage);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-page text-ink;
+  }
+
+  h1,
+  h2 {
+    @apply font-display font-bold tracking-tight text-balance;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-water;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center rounded-lg px-6 font-semibold transition-colors disabled:opacity-60;
+}
+
+@utility btn-primary {
+  @apply bg-sponge text-ink hover:bg-sponge-dark;
+}
+
+@utility field {
+  @apply mt-1.5 block w-full rounded-lg border border-line bg-panel px-3.5 py-3 text-base placeholder:text-muted/70;
+}
+
+/* A radio input hidden behind its styled label. <Selected> paints the checked fill. */
+@utility choice {
+  @apply relative isolate cursor-pointer rounded-lg border border-line bg-panel transition-colors hover:border-water has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-water has-disabled:cursor-not-allowed has-disabled:border-transparent has-disabled:bg-line/40 has-disabled:text-muted;
 }
