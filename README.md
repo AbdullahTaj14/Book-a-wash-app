@@ -32,6 +32,16 @@ BOOKINGS_EMAIL=
 
 Without these, bookings still work and no email is sent.
 
+## Going live
+
+Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and the Gmail settings on your host.
+Then in Supabase, open Authentication > URL Configuration and set:
+
+- **Site URL:** your live address, like `https://your-site`
+- **Redirect URLs:** `https://your-site/auth/callback` and `http://localhost:3000/auth/callback`
+
+Until you do, links in sign-up emails open `localhost`, which only works on your own computer.
+
 ## Change things
 
 | What | Where |

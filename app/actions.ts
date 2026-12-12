@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { BOOKING_DETAILS, sendBookingEmails, type BookingDetails } from "@/lib/email";
@@ -48,11 +49,18 @@ export async function signup(_: FormState, form: FormData): Promise<FormState> {
   if (name.length < 2 || name.length > 80) return { error: "Enter your name." };
   if (password.length < 8) return { error: "Use a password with at least 8 characters." };
 
+  // The email link returns to the address they signed up on. Supabase only allows
+  // addresses listed under Authentication > URL Configuration.
+  const origin = (await headers()).get("origin");
+
   const supabase = await userClient();
   const { data, error } = await supabase.auth.signUp({
     email: text(form, "email"),
     password,
-    options: { data: { full_name: name } },
+    options: {
+      data: { full_name: name },
+      emailRedirectTo: origin ? `${origin}/auth/callback` : undefined,
+    },
   });
   if (error) {
     switch (error.code) {
